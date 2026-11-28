@@ -1,29 +1,47 @@
 {
+  "type": "react",
   "name": {
     "ar": "كافيين سيب — Caffeine Sip",
     "en": "Caffeine Sip Specialty Roastery"
   },
-  "description": {
-    "ar": "ثيم سلة Twilight مخصص لمحمصة القهوة المختصة كافيين سيب (Caffeine Sip) مبني بـ Tailwind CSS مع مكونات فيديو وعروض بوكسات وتجربة شراء سريعة.",
-    "en": "Custom Salla Twilight theme for Caffeine Sip Specialty Roastery built with Tailwind CSS, featuring video hero, promo slider, flagship boxes comparison, and streamlined checkout."
-  },
   "repository": "https://github.com/YusifElghanem/salla-theme-caffeine-sip",
   "author_email": "support@caffeinesip.store",
   "support_url": "https://caffeinesip.store",
+  "description": {
+    "ar": "قالب سلة React Twilight مخصص لمحمصة القهوة المختصة كافيين سيب (Caffeine Sip) مبني بـ React 19 و Tailwind CSS ومحرك سلة الرسمي مع مكونات فيديو وعروض بوكسات وتجربة شراء سريعة.",
+    "en": "Custom Salla React Twilight theme for Caffeine Sip Specialty Roastery built with React 19, Vite, and Tailwind CSS, featuring video hero, promo slider, flagship boxes comparison, and streamlined shopping."
+  },
   "features": [
     "mega-menu",
     "fonts",
     "color",
     "breadcrumb",
     "unite-cards-height",
-    "component-featured-products",
     "component-fixed-banner",
+    "component-fixed-products",
     "component-products-slider",
     "component-photos-slider",
+    "component-parallax-background",
     "component-testimonials",
+    "component-square-photos",
     "component-store-features",
+    "component-youtube",
     "menu-images",
     "filters"
+  ],
+  "groups": [
+    {
+      "id": "header",
+      "icon": "sicon-add_row_before",
+      "type": "header",
+      "label": "Header"
+    },
+    {
+      "id": "footer",
+      "icon": "sicon-add_row_after",
+      "type": "footer",
+      "label": "Footer"
+    }
   ],
   "settings": [
     {
@@ -31,429 +49,520 @@
       "type": "items",
       "format": "dropdown-list",
       "label": "نمط ألوان الواجهة (فاتح / داكن)",
+      "description": "اختر الخلفية العاجية الدافئة أو نمط الإسبريسو الداكن لواجهة المتجر.",
       "icon": "sicon-palette",
+      "source": "Manual",
+      "required": true,
       "selected": [
         {
+          "key": "surface-light",
           "label": "عاجي دافئ (Light Ivory)",
           "value": "light"
         }
       ],
       "options": [
         {
+          "key": "surface-light",
           "label": "عاجي دافئ (Light Ivory)",
           "value": "light"
         },
         {
-          "label": "داكن إسبريسو (Dark)",
+          "key": "surface-dark",
+          "label": "إسبريسو داكن (Dark)",
           "value": "dark"
         }
+      ]
+    },
+    {
+      "id": "product_card_layout",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "شكل بطاقة المنتج",
+      "description": "يُطبّق على بطاقات المنتجات في الصفحة الرئيسية وصفحات التصنيفات.",
+      "icon": "sicon-layout-01",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "key": "product-card-vertical",
+          "label": "عمودي",
+          "value": "vertical"
+        }
       ],
-      "required": true
+      "options": [
+        {
+          "key": "product-card-vertical",
+          "label": "عمودي",
+          "value": "vertical"
+        },
+        {
+          "key": "product-card-horizontal",
+          "label": "أفقي",
+          "value": "horizontal"
+        }
+      ]
     },
     {
       "id": "header_is_sticky",
       "type": "boolean",
       "format": "switch",
-      "label": "تثبيت الهيدر العلوي أثناء التمرير",
-      "icon": "sicon-pin",
+      "label": "تثبيت الهيدر عند التمرير",
+      "description": "يبقي شريط التنقل والسلة والبحث متاحاً أثناء التصفح.",
+      "icon": "sicon-toggle-off",
+      "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "header"
+      ]
     },
     {
       "id": "announcement_enabled",
       "type": "boolean",
       "format": "switch",
-      "label": "تفعيل شريط الإعلانات المتحرك العلوي",
+      "label": "تفعيل شريط الإعلانات العلوي",
+      "description": "يعرض رسالة الترحيب وكود الخصم مع زر نسخ فوري أعلى الهيدر.",
       "icon": "sicon-megaphone",
+      "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "header"
+      ]
     },
     {
       "id": "announcement_text",
       "type": "string",
       "format": "text",
       "label": "نص شريط الإعلانات العلوي",
-      "icon": "sicon-type",
+      "multilanguage": true,
+      "icon": "sicon-format-text-alt",
+      "required": false,
       "value": "خصم فوري على بوكس كلاسيك (99 ر.س) وبوكس اثيوبيات (129 ر.س) · شحن مبرد مجاني فوق 199 ر.س",
-      "placeholder": "خصم فوري على بوكس كلاسيك وبوكس اثيوبيات..."
+      "placeholder": "أدخل نص الشريط الإعلاني هنا...",
+      "minLength": 0,
+      "maxLength": 180,
+      "groups": [
+        "header"
+      ],
+      "conditions": [
+        {
+          "id": "announcement_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ]
     },
     {
-      "id": "promo_coupon_code",
+      "id": "coupon_code",
       "type": "string",
       "format": "text",
-      "label": "كود الخصم المميز في المتجر",
+      "label": "كود الخصم المعروض في الشريط العلوي",
       "icon": "sicon-ticket",
+      "required": false,
       "value": "SIP10",
-      "placeholder": "SIP10"
+      "placeholder": "SIP10",
+      "minLength": 0,
+      "maxLength": 30,
+      "groups": [
+        "header"
+      ]
     },
     {
       "id": "free_shipping_limit",
       "type": "number",
-      "format": "number",
-      "label": "الحد الأدنى للشحن المجاني (ر.س)",
+      "format": "integer",
+      "label": "حد الشحن المجاني المبرد (ر.س)",
+      "description": "المبلغ الأدنى لإظهار رسالة الشحن المجاني المبرد في الهيدر.",
       "icon": "sicon-shipping-fast",
-      "value": 199
+      "required": false,
+      "value": 199,
+      "minimum": 0,
+      "maximum": 5000,
+      "groups": [
+        "header"
+      ]
     },
     {
-      "id": "show_mobile_sticky_bar",
+      "id": "show_hero_product_card",
       "type": "boolean",
       "format": "switch",
-      "label": "تفعيل شريط التحويل السفلي في الجوال",
-      "icon": "sicon-iphone",
+      "label": "إظهار بطاقة المحصول المميز داخل الهيرو",
+      "icon": "sicon-star2",
+      "required": false,
       "value": true,
       "selected": true
     },
     {
-      "id": "enable_add_product_toast",
+      "id": "footer_is_dark",
       "type": "boolean",
       "format": "switch",
-      "label": "إظهار إشعار فوري عند الإضافة للسلة",
-      "icon": "sicon-bell-ring",
+      "label": "تفعيل الفوتر الداكن بلون الإسبريسو (#1c120d)",
+      "icon": "sicon-moon",
+      "required": false,
       "value": true,
-      "selected": true
+      "selected": true,
+      "groups": [
+        "footer"
+      ]
     }
   ],
   "components": [
     {
-      "key": "cs-hero-video-01",
+      "key": "a1c0ffee-1001-4a01-9a01-caff00000001",
       "title": {
-        "ar": "الواجهة السينمائية + المنتج المميز",
-        "en": "Cinematic Video Hero & Featured Roast"
+        "ar": "كافيين سيب — الواجهة السينمائية والفيديو",
+        "en": "Caffeine Sip — Cinematic Video Hero"
       },
-      "icon": "sicon-video-camera",
-      "path": "home.hero-video",
-      "is_default": true,
+      "icon": "sicon-video",
+      "path": "home.caffeine-hero",
       "fields": [
         {
           "id": "kicker",
           "type": "string",
           "format": "text",
-          "label": "العنوان الفرعي",
-          "value": "Exploring the rich depth of every bean · محمصة كافيين سيب"
+          "multilanguage": true,
+          "label": "العنوان الفرعي العلوي",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "محمصة سعودية للقهوة المختصة · تحميص طازج أسبوعياً"
         },
         {
-          "id": "headline",
+          "id": "title_line_1",
           "type": "string",
           "format": "text",
-          "label": "العنوان الرئيسي",
-          "value": "أول رشفة من كافيين سيب... وتنسى كل قهوة جرّبتها قبلها."
+          "multilanguage": true,
+          "label": "العنوان الرئيسي — السطر الأول",
+          "icon": "sicon-format-text-alt",
+          "required": true,
+          "value": "اكتشف لذة القهوة"
+        },
+        {
+          "id": "title_line_2",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "label": "العنوان الرئيسي — السطر الثاني (بلون الهوية)",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "مع كل رشفة"
         },
         {
           "id": "subtitle",
           "type": "string",
           "format": "textarea",
+          "multilanguage": true,
           "label": "الوصف",
-          "value": "ننتقي أجود محاصيل البن من أفضل المناشئ العالمية بتحميص احترافي يكشف ثراء النكهات."
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "محاصيل فاخرة من إثيوبيا، كولومبيا، البرازيل وكوستاريكا، محمّصة يومياً لتصل إليك بكامل وضوح الإيحاءات مع أدوات الباريستا الذكية."
         },
         {
           "id": "video_url",
           "type": "string",
-          "format": "text",
-          "label": "رابط فيديو الخلفية (MP4)",
-          "value": "https://assets.mixkit.co/videos/41865/41865-720.mp4"
+          "format": "url",
+          "label": "رابط فيديو الاستخلاص (MP4)",
+          "icon": "sicon-video",
+          "required": false,
+          "value": "https://assets.mixkit.co/videos/41858/41858-720.mp4"
         },
         {
-          "id": "poster_image",
-          "type": "string",
-          "format": "image",
-          "label": "صورة غلاف الفيديو",
-          "value": "images/guji-bag-dark.jpg"
-        },
-        {
-          "id": "cta_label",
+          "id": "primary_cta_label",
           "type": "string",
           "format": "text",
-          "label": "نص الزر الرئيسي",
-          "value": "اطلب بوكس اثيوبيات الآن — 129 ر.س"
+          "multilanguage": true,
+          "label": "نص الزر الأساسي",
+          "icon": "sicon-link",
+          "required": false,
+          "value": "تسوّق المحاصيل"
         },
         {
-          "id": "featured_product",
-          "type": "items",
-          "format": "dropdown-list",
-          "source": "products",
-          "label": "المنتج المميز في البطاقة العائمة"
+          "id": "primary_cta_url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر الأساسي",
+          "icon": "sicon-link",
+          "required": false,
+          "value": "/products"
         },
         {
-          "id": "show_featured_card",
-          "type": "boolean",
-          "format": "switch",
-          "label": "إظهار بطاقة المنتج العائمة",
-          "value": true,
-          "selected": true
+          "id": "featured_badge",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "label": "عنوان البطاقة المميزة",
+          "icon": "sicon-star2",
+          "required": false,
+          "value": "أثيوبيا قوجي 250g"
+        },
+        {
+          "id": "featured_notes",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "label": "إيحاءات المحصول المميز",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "مجففة · فواكه مجففة · توت أحمر · زبيب"
+        },
+        {
+          "id": "featured_price",
+          "type": "string",
+          "format": "text",
+          "label": "سعر المحصول المميز",
+          "icon": "sicon-dollar-cash",
+          "required": false,
+          "value": "60 ر.س"
         }
       ]
     },
     {
-      "key": "cs-brand-marquee-02",
+      "key": "a1c0ffee-1002-4a02-9a02-caff00000002",
       "title": {
-        "ar": "شريط الهوية والمحاصيل المتحرك",
-        "en": "Kinetic Brand Marquee"
+        "ar": "كافيين سيب — شريط الهوية المتحرك",
+        "en": "Caffeine Sip — Kinetic Brand Marquee"
       },
-      "icon": "sicon-sparkle",
-      "path": "home.brand-marquee",
-      "is_default": true,
+      "icon": "sicon-marquee",
+      "path": "home.caffeine-marquee",
       "fields": [
         {
-          "id": "items",
-          "type": "collection",
-          "label": "عناصر الشريط المتحرك",
-          "fields": [
-            {
-              "id": "label",
-              "type": "string",
-              "format": "text",
-              "label": "النص"
-            }
-          ]
+          "id": "items_text",
+          "type": "string",
+          "format": "textarea",
+          "multilanguage": true,
+          "label": "عبارات الشريط المتحرك (افصل بينها بـ |)",
+          "icon": "sicon-format-text-alt",
+          "required": true,
+          "value": "تحميص طازج يومياً في السعودية | شحن مبرد مجاني فوق 199 ر.س | بوكس اثيوبيات خصم 30% | بوكس كلاسيك خصم 34% | أدوات الباريستا الذكية | أثيوبيا قوجي · كولمبيا عنب · البرازيل كندر ويفر"
         }
       ]
     },
     {
-      "key": "cs-promo-slider-03",
+      "key": "a1c0ffee-1003-4a03-9a03-caff00000003",
       "title": {
-        "ar": "سلايدر العروض + بنران ثابتان",
-        "en": "Promo Slider & Dual Banners"
+        "ar": "كافيين سيب — سلايدر العروض والبنرات المزدوجة",
+        "en": "Caffeine Sip — Promo Slider & Dual Banners"
       },
       "icon": "sicon-image-carousel",
-      "path": "home.promo-slider-banners",
-      "is_default": true,
+      "path": "home.caffeine-promo-slider",
       "fields": [
-        {
-          "id": "section_kicker",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان مصغر",
-          "value": "عروض محمصة كافيين سيب"
-        },
-        {
-          "id": "section_title",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان القسم",
-          "value": "أقوى العروض والمنتجات المختارة"
-        },
         {
           "id": "slides",
           "type": "collection",
-          "label": "شرائح السلايدر",
+          "format": "collection",
+          "item_label": "شريحة عرض",
+          "required": false,
+          "minLength": 1,
+          "maxLength": 6,
+          "value": [
+            {
+              "slides.kicker": "وفر 56 ر.س · خصم 30%",
+              "slides.title": "تغليف يليق بالهدية، وطعم يأسر الحواس",
+              "slides.desc": "بوكس اثيوبيات يجمع 3 محاصيل إثيوبية فاخرة بتحميص طازج وتغليف كافيين سيب الأنيق.",
+              "slides.cta_text": "اطلب بوكس اثيوبيات — 129 ر.س",
+              "slides.cta_url": "/products"
+            },
+            {
+              "slides.kicker": "خصم 34% · وفر 52 ر.س",
+              "slides.title": "كل رشفة لها عمق... ابدأ يومك ببوكس كلاسيك",
+              "slides.desc": "ثلاث محاصيل كلاسيكية بقوام غني وحلاوة الشوكولاتة والكراميل للإسبريسو واللاتيه.",
+              "slides.cta_text": "اطلب بوكس كلاسيك — 99 ر.س",
+              "slides.cta_url": "/products"
+            }
+          ],
           "fields": [
             {
-              "id": "kicker",
+              "id": "slides.kicker",
               "type": "string",
               "format": "text",
-              "label": "نص الخصم"
+              "multilanguage": true,
+              "label": "شارة العرض",
+              "icon": "sicon-discount-calculator",
+              "required": false,
+              "value": ""
             },
             {
-              "id": "title",
+              "id": "slides.title",
               "type": "string",
               "format": "text",
-              "label": "العنوان"
+              "multilanguage": true,
+              "label": "عنوان الشريحة",
+              "icon": "sicon-format-text-alt",
+              "required": true,
+              "value": ""
             },
             {
-              "id": "description",
+              "id": "slides.desc",
               "type": "string",
               "format": "textarea",
-              "label": "الوصف"
+              "multilanguage": true,
+              "label": "وصف الشريحة",
+              "icon": "sicon-format-text-alt",
+              "required": false,
+              "value": ""
             },
             {
-              "id": "image",
+              "id": "slides.image",
               "type": "string",
               "format": "image",
-              "label": "الصورة"
+              "label": "صورة الشريحة",
+              "icon": "sicon-image",
+              "required": false,
+              "value": null
             },
             {
-              "id": "product",
-              "type": "items",
-              "format": "dropdown-list",
-              "source": "products",
-              "label": "المنتج المرتبط"
-            }
-          ]
-        },
-        {
-          "id": "banner_one_title",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان البنر الثابت الأول",
-          "value": "اثوبيا قيدب وشاكيسو 1kg بـ 215 ر.س + شحن مجاني"
-        },
-        {
-          "id": "banner_one_image",
-          "type": "string",
-          "format": "image",
-          "label": "صورة البنر الأول",
-          "value": "images/gift-bag.jpg"
-        },
-        {
-          "id": "banner_two_title",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان البنر الثابت الثاني",
-          "value": "كولمبيا عنب — تجربة فاكهية استثنائية"
-        },
-        {
-          "id": "banner_two_product",
-          "type": "items",
-          "format": "dropdown-list",
-          "source": "products",
-          "label": "منتج البنر الثاني"
-        }
-      ]
-    },
-    {
-      "key": "cs-video-showcase-04",
-      "title": {
-        "ar": "معرض فيديوهات الاستخلاص HD",
-        "en": "Extraction Video Showcase"
-      },
-      "icon": "sicon-play",
-      "path": "home.video-showcase",
-      "is_default": true,
-      "fields": [
-        {
-          "id": "title",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان القسم",
-          "value": "شاهد تفاصيل التحميص والاستخلاص"
-        },
-        {
-          "id": "videos",
-          "type": "collection",
-          "label": "بطاقات الفيديو (3 بطاقات)",
-          "fields": [
-            {
-              "id": "title",
+              "id": "slides.cta_text",
               "type": "string",
               "format": "text",
-              "label": "عنوان الفيديو"
+              "multilanguage": true,
+              "label": "نص الزر",
+              "icon": "sicon-link",
+              "required": false,
+              "value": "تسوّق الآن"
             },
             {
-              "id": "description",
+              "id": "slides.cta_url",
               "type": "string",
               "format": "text",
-              "label": "وصف قصير"
-            },
-            {
-              "id": "video_url",
-              "type": "string",
-              "format": "text",
-              "label": "رابط MP4"
-            },
-            {
-              "id": "poster",
-              "type": "string",
-              "format": "image",
-              "label": "صورة الغلاف"
-            },
-            {
-              "id": "product",
-              "type": "items",
-              "format": "dropdown-list",
-              "source": "products",
-              "label": "المنتج المرتبط"
+              "label": "رابط الزر",
+              "icon": "sicon-link",
+              "required": false,
+              "value": "/products"
             }
           ]
         }
       ]
     },
     {
-      "key": "cs-store-catalog-05",
+      "key": "a1c0ffee-1004-4a04-9a04-caff00000004",
       "title": {
-        "ar": "كتالوج منتجات المتجر مع الفلترة",
-        "en": "Filterable Store Catalog Grid"
+        "ar": "كافيين سيب — معرض فيديوهات الاستخلاص",
+        "en": "Caffeine Sip — Extraction Video Showcase"
       },
-      "icon": "sicon-store",
-      "path": "home.store-catalog",
-      "is_default": true,
+      "icon": "sicon-play-circle",
+      "path": "home.caffeine-video-showcase",
       "fields": [
         {
           "id": "title",
           "type": "string",
           "format": "text",
+          "multilanguage": true,
           "label": "عنوان القسم",
-          "value": "جميع منتجات محمصة كافيين سيب"
-        },
-        {
-          "id": "categories",
-          "type": "items",
-          "format": "dropdown-list",
-          "multiselect": true,
-          "source": "categories",
-          "label": "الأقسام المعروضة في التبويبات"
-        },
-        {
-          "id": "limit",
-          "type": "number",
-          "format": "number",
-          "label": "عدد المنتجات المعروضة",
-          "value": 12
-        }
-      ]
-    },
-    {
-      "key": "cs-boxes-comparison-06",
-      "title": {
-        "ar": "مقارنة البوكسات (اثيوبيات / كلاسيك)",
-        "en": "Flagship Boxes Comparison"
-      },
-      "icon": "sicon-gift",
-      "path": "home.boxes-comparison",
-      "is_default": true,
-      "fields": [
-        {
-          "id": "title",
-          "type": "string",
-          "format": "text",
-          "label": "العنوان",
-          "value": "وفّر أكثر مع بوكسات كافيين سيب"
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "عِش طقوس التحضير قبل الطلب"
         },
         {
           "id": "subtitle",
           "type": "string",
-          "format": "textarea",
-          "label": "الوصف",
-          "value": "اختر البوكس الذي يناسب ذائقتك واحصل على 3 محاصيل مختارة بأقوى خصم في المتجر."
-        },
-        {
-          "id": "primary_box",
-          "type": "items",
-          "format": "dropdown-list",
-          "source": "products",
-          "label": "البوكس الأول (الأكثر مبيعاً)"
-        },
-        {
-          "id": "secondary_box",
-          "type": "items",
-          "format": "dropdown-list",
-          "source": "products",
-          "label": "البوكس الثاني (كلاسيك)"
+          "format": "text",
+          "multilanguage": true,
+          "label": "الوصف الفرعي",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "شاهد لحظات الاستخلاص وتسوّق المحصول أو الأداة مباشرة."
         }
       ]
     },
     {
-      "key": "cs-customer-reviews-07",
+      "key": "a1c0ffee-1005-4a05-9a05-caff00000005",
       "title": {
-        "ar": "آراء عملاء كافيين سيب",
-        "en": "Verified Customer Reviews"
+        "ar": "كافيين سيب — كتالوج منتجات المتجر",
+        "en": "Caffeine Sip — Store Product Catalog"
       },
-      "icon": "sicon-star",
-      "path": "home.customer-reviews",
-      "is_default": true,
+      "icon": "sicon-store2",
+      "path": "home.caffeine-store-catalog",
       "fields": [
         {
           "id": "title",
           "type": "string",
           "format": "text",
-          "label": "عنوان القسم",
-          "value": "تجارب حقيقية تضمن لك اختيارك"
+          "multilanguage": true,
+          "label": "عنوان الكتالوج",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "محاصيلنا المختصة وأدوات الباريستا"
         },
         {
           "id": "limit",
           "type": "number",
-          "format": "number",
-          "label": "عدد التقييمات",
-          "value": 6
+          "format": "integer",
+          "label": "عدد المنتجات المعروضة",
+          "icon": "sicon-list-play",
+          "required": false,
+          "value": 12,
+          "minimum": 4,
+          "maximum": 24
+        }
+      ]
+    },
+    {
+      "key": "a1c0ffee-1006-4a06-9a06-caff00000006",
+      "title": {
+        "ar": "كافيين سيب — مقارنة عروض البوكسات",
+        "en": "Caffeine Sip — Flagship Boxes Comparison"
+      },
+      "icon": "sicon-packed-box",
+      "path": "home.caffeine-boxes-comparison",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "label": "عنوان المقارنة",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "اختر البوكس الأنسب لذائقتك"
+        },
+        {
+          "id": "ethiopia_url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط بوكس اثيوبيات",
+          "icon": "sicon-link",
+          "required": false,
+          "value": "/products"
+        },
+        {
+          "id": "classic_url",
+          "type": "string",
+          "format": "text",
+          "label": "رابط بوكس كلاسيك",
+          "icon": "sicon-link",
+          "required": false,
+          "value": "/products"
+        }
+      ]
+    },
+    {
+      "key": "a1c0ffee-1007-4a07-9a07-caff00000007",
+      "title": {
+        "ar": "كافيين سيب — آراء العملاء الموثقين",
+        "en": "Caffeine Sip — Verified Customer Reviews"
+      },
+      "icon": "sicon-chat-bubbles",
+      "path": "home.caffeine-reviews",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "label": "عنوان القسم",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "تجارب عشاق كافيين سيب"
+        },
+        {
+          "id": "subtitle",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "label": "وصف القسم",
+          "icon": "sicon-format-text-alt",
+          "required": false,
+          "value": "تقييم 4.9 من 5 بناءً على طلبات موثقة في جميع مدن المملكة."
         }
       ]
     }

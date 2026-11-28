@@ -1,4 +1,9 @@
 node_modules/
-.DS_Store
+dist/
+.vinxi/
+.tanstack/
+.salla/
+.salla-cli/
+app/routeTree.gen.ts
 *.log
-.salla-cli
+.DS_Store

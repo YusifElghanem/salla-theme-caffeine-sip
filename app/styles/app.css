@@ -1,0 +1,67 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  --color-primary: #f0660c;
+  --color-primary-dark: #d45504;
+  --color-accent: #9a3b12;
+  --font-main: 'Alexandria', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #fffff8;
+  color: #1c120d;
+}
+
+body.menu-opened,
+body.modal-is-open {
+  overflow: hidden;
+}
+
+.app-inner {
+  overflow-x: clip;
+  background-color: #fffff8;
+  color: #1c120d;
+}
+
+.app-inner.surface-dark {
+  background-color: #160e0a;
+  color: #f7f3eb;
+}
+
+.caffeine-pattern-bg {
+  background-image: url('/images/brand-pattern.png');
+  background-size: 320px;
+  background-repeat: repeat;
+}
+
+/* Refine engine product cards and default blocks to match Caffeine Sip aesthetic */
+.s-product-card-entry {
+  border-radius: 1rem;
+  border: 1px solid #e8dfd3;
+  background-color: #ffffff;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.s-product-card-entry:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 102, 12, 0.45);
+  box-shadow: 0 18px 40px -24px rgba(28, 18, 13, 0.25);
+}
+
+.s-block__title h2 {
+  font-weight: 800;
+  color: #1c120d;
+}
+
+.surface-dark .s-block__title h2 {
+  color: #fffff8;
+}

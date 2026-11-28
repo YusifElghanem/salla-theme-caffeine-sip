@@ -1,35 +1,41 @@
-# Caffeine Sip — Salla Twilight Theme (Tailwind CSS)
+# كافيين سيب — Caffeine Sip — Caffeine Sip Specialty Roastery (Salla React Twilight Theme)
 
-ثيم سلة Twilight رسمي مبني بـ **Tailwind CSS** مقتبس ومُحوّل بالكامل من مشروع **Caffeine Sip (كافيين سيب)**.
+قالب سلة **React Twilight** رسمي (`"type": "react"`) مبني بمحرك `@salla.sa/twilight-theme-engine` و **React 19** و **Vite 8** و **Tailwind CSS** لمتجر **كافيين سيب** (`caffeinesip.store`).
 
-## التشغيل والمعاينة على سلة (Salla CLI)
+## 1. رفع القالب إلى GitHub واستيراده في بوابة شركاء سلة
 
-```bash
-# 1. تثبيت أداة سلة الرسمية
-npm install -g @salla.sa/cli
-
-# 2. تسجيل الدخول بحساب شركاء سلة
-salla login
-
-# 3. تثبيت الحزم وبناء أصول Tailwind و Webpack
-npm install
-npm run dev
-
-# 4. معاينة الثيم مباشرة على متجرك التجريبي
-salla theme preview
+```powershell
+git init
+git add .
+git commit -m "Caffeine Sip Salla React Twilight theme"
+git branch -M main
+git remote add origin https://github.com/YusifElghanem/salla-theme-caffeine-sip.git
+git push -u origin main --force
 ```
 
-## النشر الإنتاجي
-```bash
-npm run prod
+بعد الرفع، افتح [بوابة شركاء سلة](https://portal.salla.partners) ← **ثيماتي** ← **استيراد قالب** ← اختر المستودع `YusifElghanem/salla-theme-caffeine-sip`.
+
+## 2. التشغيل والمعاينة المحلية عبر Salla CLI
+
+```powershell
+pnpm install
+pnpm check:manifest
+salla theme dev
+```
+
+## 3. البناء الإنتاجي والنشر
+
+```powershell
+pnpm build
+pnpm typecheck
 salla theme publish
 ```
 
 ## هيكل الملفات
-- `twilight.json` — إعدادات الثيم في لوحة سلة + 7 مكونات مخصصة للصفحة الرئيسية.
-- `tailwind.config.js` — ألوان كافيين سيب وربط `--color-primary` وخطوط Alexandria / Caveat.
-- `src/views/layouts/master.twig` — القالب الرئيسي المتكامل مع جميع Salla Hooks.
-- `src/views/components/home/*.twig` — المكونات السبعة القابلة للترتيب والتخصيص من لوحة سلة.
-- `src/views/pages/product/single.twig` — صفحة المنتج مع خيارات الطحن وتقسيط تمارا/تابي.
-- `src/views/pages/cart.twig` — صفحة السلة وشريط الشحن المجاني وكوبون الخصم.
-- `src/assets/images/` — شعارات وصور هوية كافيين سيب الرسمية.
+- `twilight.json` — تعريف القالب (`"type": "react"`) + إعدادات الثيم + 7 مكونات مخصصة للصفحة الرئيسية.
+- `vite.config.ts` — محرك `twilightReact({ localesDir: './locales' })` لتوليد المسارات و SSR تلقائياً.
+- `app/router.tsx` — تسجيل مكونات كافيين سيب السبعة مع `DefaultHomeComponents`.
+- `app/components/layout/` — `ThemeLayout.tsx`, `Header.tsx`, `Footer.tsx`.
+- `app/components/home/` — المكونات السبعة القابلة للتخصيص والترتيب من محرر سلة.
+- `locales/{ar,en}.json` — ملفات الترجمة الثنائية (RTL/LTR).
+- `public/images/` — شعارات وصور هوية كافيين سيب الرسمية.
