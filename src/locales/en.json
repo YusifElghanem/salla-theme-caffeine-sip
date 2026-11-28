@@ -1,0 +1,57 @@
+{
+  "blocks": {
+    "header": {
+      "announcement": "Instant savings on Classic Box (99 SAR) & Ethiopian Box (129 SAR) · Free chilled shipping over 199 SAR",
+      "search": "Search roasts or gear",
+      "login": "Sign in"
+    },
+    "home": {
+      "hero_kicker": "Exploring the rich depth of every bean · Caffeine Sip Roastery",
+      "hero_headline": "One sip of Caffeine Sip, and every cup before fades away.",
+      "hero_subtitle": "We source high-altitude specialty lots roasted in small batches to reveal clarity, sweetness, and balanced body.",
+      "hero_cta": "Order Ethiopian Box — 129 SAR",
+      "watch_extraction": "Watch Extraction",
+      "customer_rating": "Customer Rating",
+      "fresh_roasts": "Fresh 250g & 1kg Roasts",
+      "payment_methods": "Mada, Apple Pay & Tamara",
+      "bestseller": "Most Popular Lot",
+      "instant_shipping": "Ready to Ship",
+      "promo_title": "Featured Roasts & Curated Offers",
+      "prev": "Previous",
+      "next": "Next",
+      "economy_1kg": "1kg Value Roasts",
+      "shop_now": "Shop 1kg Bags",
+      "special_lot": "Limited Micro-Lot",
+      "explore_lot": "Explore Colombia Grape",
+      "video_kicker": "Brewing Craft",
+      "video_title": "Watch the Roast & Extraction",
+      "catalog_kicker": "Caffeine Sip Catalog",
+      "catalog_title": "All Roasts & Barista Gear",
+      "all_products": "All",
+      "boxes_title": "Save More with Tasting Boxes",
+      "boxes_subtitle": "Three curated single-origin roasts packed fresh with up to 34% bundle savings.",
+      "reviews_kicker": "Verified Buyers",
+      "reviews_title": "Real Reviews from Coffee Lovers"
+    },
+    "footer": {
+      "about_default": "Caffeine Sip is a specialty coffee roastery sourcing expressive harvests roasted with precision.",
+      "important_links": "Store Sections",
+      "contact": "Contact",
+      "payments": "Payment Methods",
+      "rights": "All rights reserved.",
+      "coupon_hint": "Use checkout code:"
+    }
+  },
+  "pages": {
+    "cart": {
+      "title": "Your Shopping Bag",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "checkout": "Proceed to Checkout",
+      "free_shipping_unlocked": "Your order qualifies for free chilled shipping",
+      "free_shipping_remaining": "Add :amount more for free shipping",
+      "empty_title": "Your bag is waiting for your first roast",
+      "back_to_store": "Browse Roasts"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{# Caffeine Sip — Salla Twilight Master Layout #}
+<!DOCTYPE html>
+<html
+  lang="{{ language.code }}"
+  dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}"
+  class="{{ theme.settings.get('surface_mode', 'light') == 'dark' ? 'dark' : '' }}"
+>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  {{ theme.settings.set('placeholder', 'images/guji-bag-dark.jpg') }}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script defer data-cfasync="false" src="{{ 'product-card.js' | asset }}"></script>
+  {% block head_scripts %}{% endblock %}
+
+  <script data-cfasync="false">
+    window.csConfig = {
+      headerIsSticky: {{ theme.settings.get('header_is_sticky', true) ? 'true' : 'false' }},
+      freeShippingLimit: {{ theme.settings.get('free_shipping_limit', 199) }},
+      promoCoupon: "{{ theme.settings.get('promo_coupon_code', 'SIP10') }}",
+    };
+  </script>
+
+  {% hook 'head:start' %}
+  {% hook head %}
+  {% block styles %}{% endblock %}
+
+  <link rel="stylesheet" href="{{ 'app.css' | asset }}" />
+  <link rel="stylesheet" href="{{ 'fonts/sallaicons.css' | cdn }}" />
+
+  <style>
+    :root {
+      --font-main: 'Alexandria', '{{ theme.font.name }}', sans-serif;
+      --color-primary: {{ theme.color.primary ?: '#f0660c' }};
+      --color-primary-dark: {{ theme.color.darker(0.15) ?: '#d45504' }};
+      --color-primary-light: {{ theme.color.lighter(0.15) }};
+      --color-primary-reverse: {{ theme.color.reverse_text ?: '#ffffff' }};
+      --brand-terracotta: #9a3b12;
+    }
+  </style>
+
+  {% hook 'head:end' %}
+</head>
+<body
+  id="app"
+  class="theme-caffeine-sip bg-brand-ivory dark:bg-[#140e0b] text-brand-dark dark:text-brand-ivory antialiased overflow-x-hidden {% hook 'body:classes' %}"
+>
+  <div class="app-inner flex flex-col min-h-screen">
+    {% hook 'body:start' %}
+    {% component 'header.header' %}
+
+    <main id="main-content" role="main" class="flex-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% component 'footer.footer' %}
+  </div>
+
+  {% hook 'body:end' %}
+
+  {% if theme.settings.get('enable_add_product_toast', true) %}
+    <salla-add-product-toast></salla-add-product-toast>
+  {% endif %}
+
+  <script defer src="{{ 'app.js' | asset }}"></script>
+
+  {# Official Salla Twilight Global Modals #}
+  <salla-offer-modal></salla-offer-modal>
+  <salla-search></salla-search>
+  <salla-login-modal></salla-login-modal>
+
+  {# HD Video Lightbox Modal #}
+  <div id="cs-video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-4xl bg-brand-dark rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+        <h3 id="cs-video-title" class="text-sm sm:text-base font-bold text-white"></h3>
+        <button type="button" data-close-video class="w-9 h-9 rounded-full bg-white/10 hover:bg-primary text-white flex items-center justify-center">
+          <i class="sicon-cancel"></i>
+        </button>
+      </div>
+      <div class="bg-black aspect-video">
+        <video id="cs-video-player" class="w-full h-full object-contain" controls autoplay playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

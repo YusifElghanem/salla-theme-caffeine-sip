@@ -1,0 +1,75 @@
+{# Caffeine Sip — Salla Header Component #}
+{% if theme.settings.get('announcement_enabled', true) %}
+  <div class="bg-brand-dark text-brand-ivory border-b border-white/10 overflow-hidden py-2 text-xs sm:text-sm">
+    <div class="container flex items-center justify-center gap-3 text-center whitespace-nowrap overflow-hidden">
+      <span class="truncate">{{ theme.settings.get('announcement_text', trans('blocks.header.announcement')) }}</span>
+      {% if theme.settings.get('promo_coupon_code') %}
+        <span class="text-primary font-bold font-mono" dir="ltr">
+          {{ theme.settings.get('promo_coupon_code', 'SIP10') }}
+        </span>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+<header
+  id="mainnav"
+  class="{{ theme.settings.get('header_is_sticky', true) ? 'sticky top-0 z-40' : 'relative z-40' }} bg-brand-ivory/95 dark:bg-[#140e0b]/95 backdrop-blur-md border-b border-brand-border dark:border-white/10 transition-colors"
+>
+  <div class="container">
+    <div class="flex items-center justify-between gap-8 h-16 sm:h-20">
+      {# Zone 1: Brand Wordmark #}
+      <a href="{{ store.url }}" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+        {% if store.logo %}
+          <img src="{{ store.logo }}" alt="{{ store.name }}" class="h-9 w-auto object-contain" />
+        {% else %}
+          <img src="{{ 'images/logo-mark.svg' | asset }}" alt="{{ store.name }}" class="h-8 w-auto" />
+        {% endif %}
+        <span class="text-lg sm:text-xl font-extrabold text-brand-dark dark:text-brand-ivory tracking-tight">
+          {{ store.name ?: 'كافيين سيب' }}
+        </span>
+      </a>
+
+      {# Zone 2: Salla Dynamic Navigation Links #}
+      <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium text-brand-charcoal dark:text-brand-ivory/80">
+        {% for item in menus.header %}
+          <a
+            href="{{ item.url }}"
+            class="hover:text-primary transition-colors whitespace-nowrap shrink-0"
+          >
+            {{ item.title }}
+          </a>
+        {% endfor %}
+      </nav>
+
+      {# Zone 3: Search, User & Cart Actions #}
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="salla.event.dispatch('search::open')"
+          aria-label="{{ trans('blocks.header.search') }}"
+          class="w-10 h-10 rounded-xl border border-brand-border dark:border-white/15 flex items-center justify-center text-brand-dark dark:text-brand-ivory hover:border-primary hover:text-primary transition-colors"
+        >
+          <i class="sicon-search text-base"></i>
+        </button>
+
+        {% if user.type == 'user' %}
+          <salla-user-menu avatar-only show-header></salla-user-menu>
+        {% else %}
+          <button
+            type="button"
+            onclick="salla.event.dispatch('login::open')"
+            aria-label="{{ trans('blocks.header.login') }}"
+            class="w-10 h-10 rounded-xl border border-brand-border dark:border-white/15 flex items-center justify-center text-brand-dark dark:text-brand-ivory hover:border-primary hover:text-primary transition-colors"
+          >
+            <i class="sicon-user-circle text-lg"></i>
+          </button>
+        {% endif %}
+
+        <salla-cart-summary class="inline-flex items-center gap-2 bg-brand-dark dark:bg-primary hover:bg-primary text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0">
+          <i slot="icon" class="sicon-shopping-bag text-base"></i>
+        </salla-cart-summary>
+      </div>
+    </div>
+  </div>
+</header>

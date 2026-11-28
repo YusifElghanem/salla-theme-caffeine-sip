@@ -1,0 +1,33 @@
+{# Component: home.store-catalog #}
+<section id="shop" class="py-14 sm:py-20 bg-brand-ivory dark:bg-[#140e0b]">
+  <div class="container">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs font-semibold text-primary">{{ trans('blocks.home.catalog_kicker') }}</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-dark dark:text-brand-ivory mt-1">
+          {{ component.title ?: trans('blocks.home.catalog_title') }}
+        </h2>
+      </div>
+
+      {% if component.categories|length %}
+        <div class="flex flex-wrap gap-1.5 p-1 bg-brand-cream dark:bg-white/5 rounded-xl border border-brand-border dark:border-white/10" data-cs-cat-tabs>
+          <button type="button" data-cat-source="latest" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-dark text-white whitespace-nowrap shrink-0">
+            {{ trans('blocks.home.all_products') }}
+          </button>
+          {% for cat in component.categories %}
+            <button type="button" data-cat-source="categories" data-cat-value="{{ cat.id }}" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-brand-charcoal dark:text-brand-ivory/80 hover:text-primary whitespace-nowrap shrink-0">
+              {{ cat.name }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <salla-products-list
+      id="cs-home-products"
+      source="latest"
+      limit="{{ component.limit ?: 12 }}"
+      grid-columns="3"
+    ></salla-products-list>
+  </div>
+</section>

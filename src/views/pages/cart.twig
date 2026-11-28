@@ -1,0 +1,67 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+  <div class="container py-10 sm:py-14 space-y-8">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-brand-ivory">
+      {{ trans('pages.cart.title') }}
+    </h1>
+
+    {% if cart.items|length %}
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          {% for item in cart.items %}
+            <div class="bg-white dark:bg-white/5 rounded-2xl border border-brand-border dark:border-white/10 p-4 flex items-center gap-4">
+              <img src="{{ item.product_image }}" alt="{{ item.product_name }}" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-brand-border" />
+              <div class="flex-1 min-w-0">
+                <a href="{{ item.url }}" class="font-bold text-sm sm:text-base text-brand-dark dark:text-brand-ivory hover:text-primary truncate block">
+                  {{ item.product_name }}
+                </a>
+                <div class="flex items-center justify-between mt-3">
+                  <salla-quantity-input cart-item-id="{{ item.id }}" value="{{ item.quantity }}" min="1"></salla-quantity-input>
+                  <span class="font-extrabold text-primary tabular-nums">{{ item.total | money }}</span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <aside class="lg:col-span-4 bg-white dark:bg-white/5 rounded-2xl border border-brand-border dark:border-white/10 p-6 space-y-5">
+          {% if cart.free_shipping_bar %}
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-brand-dark dark:text-brand-ivory">
+                {{ cart.free_shipping_bar.has_free_shipping ? trans('pages.cart.free_shipping_unlocked') : trans('pages.cart.free_shipping_remaining', { amount: cart.free_shipping_bar.remaining | money }) }}
+              </p>
+              <div class="w-full h-2 bg-brand-cream rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: {{ cart.free_shipping_bar.percent }}%"></div>
+              </div>
+            </div>
+          {% endif %}
+
+          <salla-coupon></salla-coupon>
+
+          <div class="space-y-2 text-sm pt-2 border-t border-brand-border dark:border-white/10 tabular-nums">
+            <div class="flex justify-between">
+              <span class="text-brand-charcoal dark:text-brand-ivory/70">{{ trans('pages.cart.subtotal') }}</span>
+              <span class="font-bold">{{ cart.sub_total | money }}</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold pt-2 border-t border-brand-border dark:border-white/10">
+              <span>{{ trans('pages.cart.total') }}</span>
+              <span class="text-primary">{{ cart.total | money }}</span>
+            </div>
+          </div>
+
+          <salla-button id="cart-submit" loader-position="center" width="wide" onclick="salla.cart.submit()">
+            {{ trans('pages.cart.checkout') }}
+          </salla-button>
+        </aside>
+      </div>
+    {% else %}
+      <div class="text-center py-20 space-y-4">
+        <p class="text-lg font-bold text-brand-dark dark:text-brand-ivory">{{ trans('pages.cart.empty_title') }}</p>
+        <a href="{{ store.url }}" class="inline-block px-6 py-3 rounded-xl bg-primary text-white font-bold text-sm">
+          {{ trans('pages.cart.back_to_store') }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

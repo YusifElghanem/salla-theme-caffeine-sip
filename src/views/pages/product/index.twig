@@ -1,0 +1,25 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+  <div class="container py-10 sm:py-14 space-y-8">
+    <nav class="text-xs text-brand-charcoal dark:text-brand-ivory/70">
+      <salla-breadcrumb></salla-breadcrumb>
+    </nav>
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-brand-border dark:border-white/10">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-brand-ivory">{{ page.title }}</h1>
+        {% if category.description %}
+          <p class="text-sm text-brand-charcoal dark:text-brand-ivory/75 mt-2 max-w-2xl">{{ category.description | raw }}</p>
+        {% endif %}
+      </div>
+      <salla-filters></salla-filters>
+    </div>
+
+    <salla-products-list
+      source="{{ page.slug }}"
+      source-value="{{ page.id }}"
+      sort-options
+    ></salla-products-list>
+  </div>
+{% endblock %}

@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    font-family: 'Alexandria', var(--font-main), sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.brand-pattern-bg {
+  background-image: url('../images/brand-pattern.png');
+  background-size: 480px auto;
+  background-repeat: repeat;
+}
+
+@keyframes marqueeRTL {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(50%); }
+}
+
+@keyframes marqueeLTR {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marqueeRTL 28s linear infinite;
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marqueeLTR 28s linear infinite;
+}
+
+.animate-marquee-rtl:hover,
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}
+
+/* Salla Web Components Brand Alignment */
+salla-button[fill="solid"],
+salla-add-product-button {
+  --s-btn-bg: var(--color-primary);
+  --s-btn-radius: 0.75rem;
+}
